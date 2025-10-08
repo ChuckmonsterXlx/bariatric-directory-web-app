@@ -1,0 +1,61 @@
+import { User } from "lucide-react";
+
+const PERMISSIONS = {
+  VIEW_DASHBOARD: 'view_dashboard',
+  MANAGE_APPLICATIONS: 'manage_applications',
+  MANAGE_PROFESSIONALS: 'manage_professionals',
+  MANAGE_COMPANIES: 'manage_companies',
+  MANAGE_USERS: 'manage_users',
+  MANAGE_SUBSCRIPTIONS: 'manage_subscriptions',
+  MANAGE_PROMOTIONS: 'manage_promotions',
+  MANAGE_BANNERS: 'manage_banners',
+  MANAGE_SPONSORS: 'manage_sponsors',
+  MANAGE_NOTICES: 'manage_notices',
+  MANAGE_BLOG: 'manage_blog',
+  MANAGE_SERVICES_CATALOG: 'manage_services_catalog',
+  VIEW_REPORTS: 'view_reports',
+  GENERATE_REPORTS: 'generate_reports',
+  MANAGE_SETTINGS: 'manage_settings',
+};
+
+const ROLES = {
+  SUPER_ADMIN: 'super_admin',
+  ADMIN: 'admin',
+  MODERATOR: 'moderator',
+  VIEWER: 'viewer',
+};
+
+const rolePermissions = {
+  [ROLES.SUPER_ADMIN]: Object.values(PERMISSIONS),
+
+  [ROLES.ADMIN]: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.MANAGE_APPLICATIONS,
+    PERMISSIONS.MANAGE_PROFESSIONALS,
+    PERMISSIONS.MANAGE_COMPANIES,
+    PERMISSIONS.MANAGE_SUBSCRIPTIONS,
+    PERMISSIONS.MANAGE_PROMOTIONS,
+    PERMISSIONS.MANAGE_BANNERS,
+    PERMISSIONS.MANAGE_SPONSORS,
+    PERMISSIONS.MANAGE_NOTICES,
+    PERMISSIONS.MANAGE_BLOG,
+    PERMISSIONS.MANAGE_SERVICES_CATALOG,
+    PERMISSIONS.VIEW_REPORTS,
+    PERMISSIONS.GENERATE_REPORTS,
+  ],
+
+  [ROLES.MODERATOR]: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.MANAGE_APPLICATIONS,
+    PERMISSIONS.MANAGE_PROFESSIONALS,
+    PERMISSIONS.MANAGE_BLOG,
+    PERMISSIONS.VIEW_REPORTS,
+  ],
+
+  [ROLES.VIEWER]: [
+    PERMISSIONS.VIEW_DASHBOARD,
+    PERMISSIONS.VIEW_REPORTS,
+  ],
+};
+
+export { PERMISSIONS, ROLES, rolePermissions };
